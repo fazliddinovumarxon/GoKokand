@@ -72,7 +72,9 @@ const copy = {
   uz: {
     eyebrow: "QO‘QON • SAYOHAT YO‘RIQNOMASI",
     title: "Qo‘qonni o‘zingizga yaqin kashf eting",
-    subtitle: "Sayohat sanangiz va rejangizga mos joylarni kashf qiling.",
+    subtitle: "Tarix, me’morchilik va mahalliy hayot bilan tanishing.",
+    planTrip: "Safaringizni rejalashtiring",
+    planHint: "Sizga mos tavsiyalar uchun qisqacha ma’lumot kiriting.",
     country: "Davlatingiz",
     countryPlaceholder: "Davlatni tanlang",
     date: "Sayohat sanasi",
@@ -80,6 +82,15 @@ const copy = {
     continue: "Joylarni ko‘rish",
     back: "Orqaga",
     places: "Qo‘qondagi tavsiyalar",
+    attractionsTab: "Diqqatga sazovor joylar",
+    restaurantsTab: "Restoranlar",
+    restaurantsTitle: "Mahalliy ta’mlar",
+    restaurantsEmptyTitle: "Restoranlar ro‘yxati tayyorlanmoqda",
+    restaurantsEmptyBody: "Ishonchli manzil, menyu va ish vaqtini joyiga borib tekshirgach qo‘shamiz.",
+    collectionLabel: "MA’LUMOTLAR TEKSHIRILADI",
+    discover: "Tarixiy meros",
+    discoverNote: "Saroylar, masjidlar va Qo‘qonning o‘ziga xos me’morchiligi",
+    detail: "Sayohat qo‘llanmasi",
     minutes: "daqiqa",
     recommend: "Yoqdi",
     notRecommend: "Yoqmadi",
@@ -94,7 +105,9 @@ const copy = {
   ru: {
     eyebrow: "КОКАНД • ПУТЕВОДИТЕЛЬ",
     title: "Откройте Коканд поближе",
-    subtitle: "Найдите места для поездки в удобном вам темпе.",
+    subtitle: "Познакомьтесь с историей, архитектурой и местной жизнью.",
+    planTrip: "Спланируйте поездку",
+    planHint: "Укажите несколько деталей, чтобы увидеть рекомендации.",
     country: "Ваша страна",
     countryPlaceholder: "Выберите страну",
     date: "Дата поездки",
@@ -102,6 +115,15 @@ const copy = {
     continue: "Посмотреть места",
     back: "Назад",
     places: "Места в Коканде",
+    attractionsTab: "Достопримечательности",
+    restaurantsTab: "Рестораны",
+    restaurantsTitle: "Местные вкусы",
+    restaurantsEmptyTitle: "Список ресторанов готовится",
+    restaurantsEmptyBody: "Добавим проверенные адреса, меню и часы работы после посещения.",
+    collectionLabel: "ДАННЫЕ ПРОВЕРЯЮТСЯ",
+    discover: "Историческое наследие",
+    discoverNote: "Дворцы, мечети и уникальная архитектура Коканда",
+    detail: "Путеводитель",
     minutes: "мин",
     recommend: "Понравилось",
     notRecommend: "Не понравилось",
@@ -116,7 +138,9 @@ const copy = {
   en: {
     eyebrow: "KOKAND • TRAVEL GUIDE",
     title: "Discover Kokand at your pace",
-    subtitle: "Find places for your trip and explore at your own pace.",
+    subtitle: "Explore the city's history, architecture and local life.",
+    planTrip: "Plan your visit",
+    planHint: "Add a few details to see travel recommendations.",
     country: "Your country",
     countryPlaceholder: "Choose a country",
     date: "Travel date",
@@ -124,6 +148,15 @@ const copy = {
     continue: "Explore places",
     back: "Back",
     places: "Explore Kokand",
+    attractionsTab: "Attractions",
+    restaurantsTab: "Restaurants",
+    restaurantsTitle: "Taste the city",
+    restaurantsEmptyTitle: "Restaurant guide is being prepared",
+    restaurantsEmptyBody: "Verified addresses, menus and opening hours will be added after on-site visits.",
+    collectionLabel: "DETAILS TO BE VERIFIED",
+    discover: "A city of heritage",
+    discoverNote: "Palaces, mosques and Kokand's distinctive architecture",
+    detail: "Travel guide",
     minutes: "min",
     recommend: "Liked it",
     notRecommend: "Not for me",
@@ -199,6 +232,7 @@ function App() {
   const [reviews, setReviews] = useState(loadReviews);
   const [savedNotice, setSavedNotice] = useState("");
   const [storageAvailable, setStorageAvailable] = useState(() => Boolean(getStorage()));
+  const [activeTab, setActiveTab] = useState("attractions");
   const t = copy[lang];
 
   useEffect(() => {
@@ -269,8 +303,27 @@ function App() {
             <p className="eyebrow">{t.eyebrow}</p>
             <h1>{t.title}</h1>
             <p className="subtitle">{t.subtitle}</p>
+            <div className="hero-art" aria-hidden="true">
+              <div className="hero-art-sun" />
+              <div className="hero-art-arch">
+                <div className="hero-art-door" />
+                <div className="hero-art-dome" />
+              </div>
+              <div className="hero-art-caption">
+                <span>{t.discover}</span>
+                <small>{t.discoverNote}</small>
+              </div>
+              <span className="hero-art-mark">K</span>
+            </div>
           </div>
           <form className="planner" onSubmit={submitProfile}>
+            <div className="planner-heading">
+              <span>01</span>
+              <div>
+                <h2>{t.planTrip}</h2>
+                <p>{t.planHint}</p>
+              </div>
+            </div>
             <label>
               {t.country}
               <select
@@ -321,20 +374,47 @@ function App() {
             <strong>{t.trip}</strong>
             <span>{countryName} · {formattedDate} · {travelers}</span>
           </div>
-          {savedNotice && <div className="saved-notice">{savedNotice}</div>}
-          <div className="place-grid">
-            {places.map((place, index) => (
-              <PlaceCard
-                key={place.id}
-                place={place}
-                index={index}
-                lang={lang}
-                t={t}
-                review={reviews[place.id]}
-                onSave={saveReview}
-              />
-            ))}
+          <div className="section-tabs" role="tablist" aria-label={t.detail}>
+            <button
+              className={activeTab === "attractions" ? "active" : ""}
+              onClick={() => setActiveTab("attractions")}
+              role="tab"
+              aria-selected={activeTab === "attractions"}
+            >
+              {t.attractionsTab}
+            </button>
+            <button
+              className={activeTab === "restaurants" ? "active" : ""}
+              onClick={() => setActiveTab("restaurants")}
+              role="tab"
+              aria-selected={activeTab === "restaurants"}
+            >
+              {t.restaurantsTab}
+            </button>
           </div>
+          {savedNotice && <div className="saved-notice">{savedNotice}</div>}
+          {activeTab === "attractions" ? (
+            <div className="place-grid">
+              {places.map((place, index) => (
+                <PlaceCard
+                  key={place.id}
+                  place={place}
+                  index={index}
+                  lang={lang}
+                  t={t}
+                  review={reviews[place.id]}
+                  onSave={saveReview}
+                />
+              ))}
+            </div>
+          ) : (
+            <section className="restaurant-empty">
+              <div className="restaurant-empty-icon" aria-hidden="true">✦</div>
+              <p className="eyebrow">{t.collectionLabel}</p>
+              <h3>{t.restaurantsEmptyTitle}</h3>
+              <p>{t.restaurantsEmptyBody}</p>
+            </section>
+          )}
           <p className="local-note">{storageAvailable ? t.localNote : t.notSaved}</p>
         </section>
       )}

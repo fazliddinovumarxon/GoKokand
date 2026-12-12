@@ -1,0 +1,51 @@
+{
+  "id": "",
+  "type": "attraction",
+  "name": {
+    "uz": "",
+    "ru": "",
+    "en": ""
+  },
+  "short_description": {
+    "uz": "",
+    "ru": "",
+    "en": ""
+  },
+  "history": {
+    "uz": "",
+    "ru": "",
+    "en": ""
+  },
+  "address": {
+    "uz": "",
+    "ru": "",
+    "en": ""
+  },
+  "coordinates": {
+    "lat": null,
+    "lon": null
+  },
+  "opening_hours": "",
+  "entrance_price": {
+    "amount": null,
+    "currency": ""
+  },
+  "interesting_fact": {
+    "uz": "",
+    "ru": "",
+    "en": ""
+  },
+  "nearby_dining": [
+    {
+      "name": {
+        "uz": "",
+        "ru": "",
+        "en": ""
+      },
+      "type": "",
+      "address": "",
+      "distance_m": null
+    }
+  ],
+  "last_verified_date": ""
+}
