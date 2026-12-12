@@ -1,32 +1,23 @@
-# GoKokand
+# GoKokand Mini App
 
-Qoqondagi sayyohlar uchun 3 tilli Telegram Mini App va admin panel.
+Static, three-language travel guide for visitors to Kokand. The frontend is hosted on GitHub Pages and does not require an API server.
 
-## Ishga tushirish
+## Run locally
 
 ```powershell
-Copy-Item .env.example .env
-python -m venv .venv
-.\\.venv\\Scripts\\Activate.ps1
-pip install -r backend\requirements.txt
 cd frontend
 npm install
 npm run dev
 ```
 
-Backendni yangi terminalda ishga tushiring:
+## Publish
 
-```powershell
-cd backend
-uvicorn app.main:app --reload --port 8000
-```
+Enable GitHub Pages in the repository settings and select **GitHub Actions** as the source. Pushes to `main` build and publish `frontend` automatically.
 
-Telegram botning ichki protokolini `/api/telegram/webhook/{BOT_WEBHOOK_SECRET}` manzilida ishlating.
+## Open from Telegram
 
-## Bepul deploy
+In @BotFather, use `/setmenubutton` to add a menu button that opens:
 
-1. Backendni [Render Blueprint](https://dashboard.render.com/select-repo) orqali `render.yaml` fayli bilan deploy qiling.
-2. Render URLini GitHub repository > Settings > Secrets and variables > Actions ichiga `VITE_API_URL` siri sifatida qo‘shing.
-3. GitHub repository > Settings > Pages bo‘limida Source ni **GitHub Actions** qilib tanlang.
-4. `main` branchga push qiling; frontend avtomatik GitHub Pagesga deploy qilinadi.
+`https://fazliddinovumarxon.github.io/GoKokand/`
 
+Without a backend, the app cannot send a custom reply to `/start`, provide shared reviews, or collect secure admin analytics. Trip details, ratings, and comments are stored only in each visitor's browser.
