@@ -30,9 +30,9 @@ h1 { max-width:650px; margin:0; font-family:Georgia, "Times New Roman", serif; f
 .subtitle { max-width:520px; margin:28px 0 0; font-size:18px; line-height:1.65; color:#66777a; }
 .planner { background:rgba(255,255,255,.76); border:1px solid rgba(8,61,68,.08); box-shadow:0 24px 70px rgba(40,62,58,.12); border-radius:28px; padding:26px; backdrop-filter:blur(12px); }
 .planner label, .comment-label { display:flex; flex-direction:column; gap:9px; color:#4e686c; font-size:12px; font-weight:800; letter-spacing:.04em; }
-.planner input, .comment-label textarea { width:100%; border:1px solid #d9ded8; border-radius:12px; background:#fff; color:#18343a; outline:none; }
-.planner input { height:52px; padding:0 14px; }
-.planner input:focus, .comment-label textarea:focus { border-color:#b78943; box-shadow:0 0 0 3px rgba(183,137,67,.12); }
+.planner input, .planner select, .comment-label textarea { width:100%; border:1px solid #d9ded8; border-radius:12px; background:#fff; color:#18343a; outline:none; }
+.planner input, .planner select { height:52px; padding:0 14px; }
+.planner input:focus, .planner select:focus, .comment-label textarea:focus { border-color:#b78943; box-shadow:0 0 0 3px rgba(183,137,67,.12); }
 .field-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:16px 0 20px; }
 .primary { width:100%; height:56px; border:0; border-radius:14px; background:#083d44; color:white; display:flex; align-items:center; justify-content:space-between; padding:0 18px; font-weight:800; }
 .primary span { width:32px; height:32px; display:grid; place-items:center; border-radius:50%; background:#e9bd64; color:#083d44; }

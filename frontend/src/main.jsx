@@ -1,6 +1,9 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { createRoot } from "react-dom/client";
+import isoCountries from "i18n-iso-countries";
 import "./styles.css";
+
+const countryCodes = Object.keys(isoCountries.getAlpha2Codes());
 
 const places = [
   {
@@ -70,8 +73,8 @@ const copy = {
     eyebrow: "QO‘QON • SAYOHAT YO‘RIQNOMASI",
     title: "Qo‘qonni o‘zingizga yaqin kashf eting",
     subtitle: "Sayohat sanangiz va rejangizga mos joylarni kashf qiling.",
-    country: "Qayerdan sayohat qilasiz?",
-    countryPlaceholder: "Masalan: O‘zbekiston",
+    country: "Davlatingiz",
+    countryPlaceholder: "Davlatni tanlang",
     date: "Sayohat sanasi",
     travelers: "Sayohatchilar soni",
     continue: "Joylarni ko‘rish",
@@ -86,13 +89,14 @@ const copy = {
     category: { history: "Tarix", culture: "Madaniyat", local: "Mahalliy hayot" },
     localNote: "Eslatma: baho va izohlar faqat shu qurilmada saqlanadi, boshqa sayyohlarga ko‘rinmaydi.",
     saved: "Qurilmangizda saqlandi",
+    notSaved: "Brauzer saqlashga ruxsat bermadi; ma’lumotlar vaqtincha saqlanadi.",
   },
   ru: {
     eyebrow: "КОКАНД • ПУТЕВОДИТЕЛЬ",
     title: "Откройте Коканд поближе",
     subtitle: "Найдите места для поездки в удобном вам темпе.",
-    country: "Откуда вы приехали?",
-    countryPlaceholder: "Например: Узбекистан",
+    country: "Ваша страна",
+    countryPlaceholder: "Выберите страну",
     date: "Дата поездки",
     travelers: "Количество туристов",
     continue: "Посмотреть места",
@@ -107,13 +111,14 @@ const copy = {
     category: { history: "История", culture: "Культура", local: "Местная жизнь" },
     localNote: "Примечание: оценки и отзывы сохраняются только на этом устройстве и не видны другим туристам.",
     saved: "Сохранено на вашем устройстве",
+    notSaved: "Браузер запретил сохранение; данные доступны временно.",
   },
   en: {
     eyebrow: "KOKAND • TRAVEL GUIDE",
     title: "Discover Kokand at your pace",
     subtitle: "Find places for your trip and explore at your own pace.",
-    country: "Where are you travelling from?",
-    countryPlaceholder: "Example: Uzbekistan",
+    country: "Your country",
+    countryPlaceholder: "Choose a country",
     date: "Travel date",
     travelers: "Number of travelers",
     continue: "Explore places",
@@ -128,11 +133,49 @@ const copy = {
     category: { history: "History", culture: "Culture", local: "Local life" },
     localNote: "Note: ratings and comments are saved only on this device and are not shared with other travelers.",
     saved: "Saved on this device",
+    notSaved: "Browser storage is unavailable; your data is temporary.",
   },
 };
 
+function isStorageError(error) {
+  return error?.name === "SecurityError" || error?.name === "QuotaExceededError";
+}
+
+function getStorage() {
+  try {
+    const storage = window.localStorage;
+    return storage && typeof storage.getItem === "function" ? storage : null;
+  } catch (error) {
+    if (isStorageError(error)) return null;
+    throw error;
+  }
+}
+
+function readStorage(key, fallback) {
+  const storage = getStorage();
+  if (!storage) return fallback;
+  try {
+    return storage.getItem(key) ?? fallback;
+  } catch (error) {
+    if (isStorageError(error)) return fallback;
+    throw error;
+  }
+}
+
+function writeStorage(key, value) {
+  const storage = getStorage();
+  if (!storage || typeof storage.setItem !== "function") return false;
+  try {
+    storage.setItem(key, value);
+    return true;
+  } catch (error) {
+    if (isStorageError(error)) return false;
+    throw error;
+  }
+}
+
 function loadReviews() {
-  const saved = localStorage.getItem("gk_reviews");
+  const saved = readStorage("gk_reviews", "");
   if (!saved) return {};
 
   try {
@@ -148,13 +191,14 @@ function loadReviews() {
 }
 
 function App() {
-  const [lang, setLang] = useState(localStorage.getItem("gk_lang") || "uz");
+  const [lang, setLang] = useState(() => readStorage("gk_lang", "uz"));
   const [step, setStep] = useState("form");
   const [country, setCountry] = useState("");
   const [date, setDate] = useState("");
   const [travelers, setTravelers] = useState(1);
   const [reviews, setReviews] = useState(loadReviews);
   const [savedNotice, setSavedNotice] = useState("");
+  const [storageAvailable, setStorageAvailable] = useState(() => Boolean(getStorage()));
   const t = copy[lang];
 
   useEffect(() => {
@@ -164,16 +208,16 @@ function App() {
 
   function changeLang(value) {
     setLang(value);
-    localStorage.setItem("gk_lang", value);
+    setStorageAvailable(writeStorage("gk_lang", value));
   }
 
   function submitProfile(event) {
     event.preventDefault();
-    localStorage.setItem("gk_trip", JSON.stringify({
-      country: country.trim(),
+    setStorageAvailable(writeStorage("gk_trip", JSON.stringify({
+      country,
       visitDate: date,
       travelers,
-    }));
+    })));
     setStep("places");
   }
 
@@ -182,13 +226,24 @@ function App() {
       ...reviews,
       [placeId]: { isRecommended, comment: comment.trim() },
     };
-    localStorage.setItem("gk_reviews", JSON.stringify(nextReviews));
+    const saved = writeStorage("gk_reviews", JSON.stringify(nextReviews));
     setReviews(nextReviews);
-    setSavedNotice(t.saved);
+    setStorageAvailable(saved);
+    setSavedNotice(saved ? t.saved : t.notSaved);
     window.setTimeout(() => setSavedNotice(""), 2200);
   }
 
   const minDate = useMemo(() => new Date().toISOString().slice(0, 10), []);
+  const countries = useMemo(() => {
+    const locale = { uz: "uz-UZ", ru: "ru-RU", en: "en-US" }[lang];
+    const displayNames = typeof Intl.DisplayNames === "function"
+      ? new Intl.DisplayNames([locale], { type: "region" })
+      : null;
+    return countryCodes
+      .map((code) => ({ code, name: displayNames?.of(code) || code }))
+      .sort((a, b) => a.name.localeCompare(b.name, locale));
+  }, [lang]);
+  const countryName = countries.find((item) => item.code === country)?.name || "";
   const formattedDate = date
     ? new Intl.DateTimeFormat({ uz: "uz-UZ", ru: "ru-RU", en: "en-US" }[lang], {
         dateStyle: "long",
@@ -218,13 +273,16 @@ function App() {
           <form className="planner" onSubmit={submitProfile}>
             <label>
               {t.country}
-              <input
+              <select
                 value={country}
                 onChange={(event) => setCountry(event.target.value)}
-                placeholder={t.countryPlaceholder}
-                maxLength="80"
                 required
-              />
+              >
+                <option value="" disabled>{t.countryPlaceholder}</option>
+                {countries.map((item) => (
+                  <option key={item.code} value={item.code}>{item.name}</option>
+                ))}
+              </select>
             </label>
             <div className="field-grid">
               <label>
@@ -261,7 +319,7 @@ function App() {
           <h2>{t.places}</h2>
           <div className="trip-summary">
             <strong>{t.trip}</strong>
-            <span>{country} · {formattedDate} · {travelers}</span>
+            <span>{countryName} · {formattedDate} · {travelers}</span>
           </div>
           {savedNotice && <div className="saved-notice">{savedNotice}</div>}
           <div className="place-grid">
@@ -277,7 +335,7 @@ function App() {
               />
             ))}
           </div>
-          <p className="local-note">{t.localNote}</p>
+          <p className="local-note">{storageAvailable ? t.localNote : t.notSaved}</p>
         </section>
       )}
     </main>
