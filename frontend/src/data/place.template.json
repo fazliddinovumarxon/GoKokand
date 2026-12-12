@@ -25,11 +25,36 @@
     "lat": null,
     "lon": null
   },
+  "image": {
+    "url": "",
+    "alt_text": {
+      "uz": "",
+      "ru": "",
+      "en": ""
+    },
+    "creator": "",
+    "license": "",
+    "source_url": ""
+  },
   "opening_hours": "",
   "entrance_price": {
     "amount": null,
     "currency": ""
   },
+  "museum_highlights": [
+    {
+      "name": {
+        "uz": "",
+        "ru": "",
+        "en": ""
+      },
+      "description": {
+        "uz": "",
+        "ru": "",
+        "en": ""
+      }
+    }
+  ],
   "interesting_fact": {
     "uz": "",
     "ru": "",

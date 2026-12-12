@@ -5,68 +5,127 @@ import "./styles.css";
 
 const countryCodes = Object.keys(isoCountries.getAlpha2Codes());
 
+const palaceCoordinates = { lat: 40.538611, lon: 70.937778 };
+
 const places = [
   {
-    id: 1,
+    id: "palace",
     category: "history",
-    duration_minutes: 90,
     name: {
       uz: "Xudoyorxon o‘rdasi",
       ru: "Дворец Худояр-хана",
       en: "Khudayar Khan Palace",
     },
     description: {
-      uz: "Xonlik davrining bezakli saroyi va Qo‘qon tarixining muhim maskani.",
-      ru: "Богато украшенный дворец и важная часть истории Кокандского ханства.",
-      en: "An ornate palace and an important landmark of the Kokand Khanate.",
+      uz: "1870-yillarda qurilgan saroy. 1925-yildan beri bu yerda Qo‘qon o‘lkashunoslik muzeyi faoliyat yuritadi.",
+      ru: "Дворец построен в 1870-х годах. С 1925 года здесь работает краеведческий музей Коканда.",
+      en: "Built in the 1870s, the palace has housed Kokand's local history museum since 1925.",
     },
+    image: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/85/Palace_of_Khudayar_Khan.jpg/1280px-Palace_of_Khudayar_Khan.jpg",
+    imageAlt: {
+      uz: "Qo‘qondagi Xudoyorxon saroyi",
+      ru: "Дворец Худояр-хана в Коканде",
+      en: "Khudayar Khan Palace in Kokand",
+    },
+    imageCredit: "Bgag · CC0 1.0",
+    imageSource: "https://commons.wikimedia.org/wiki/File:Palace_of_Khudayar_Khan.jpg",
+    source: "https://en.wikipedia.org/wiki/Palace_of_Khud%C3%A1y%C3%A1r_Kh%C3%A1n",
+    coordinates: palaceCoordinates,
   },
   {
-    id: 2,
+    id: "jami",
     category: "culture",
-    duration_minutes: 60,
     name: {
-      uz: "Jome masjidi va minorasi",
-      ru: "Мечеть Джами и минарет",
-      en: "Jami Mosque and Minaret",
+      uz: "Jome masjidi majmuasi",
+      ru: "Комплекс мечети Джами",
+      en: "Jami Mosque Complex",
     },
     description: {
-      uz: "Yog‘och ustunlari va an’anaviy me’morchiligi bilan tanilgan tarixiy majmua.",
-      ru: "Исторический комплекс, известный деревянными колоннами и традиционной архитектурой.",
-      en: "A historic complex known for its wooden columns and traditional architecture.",
+      uz: "Qo‘qondagi tarixiy masjid majmuasining darvozasi va me’morchiligini tomosha qiling.",
+      ru: "Осмотрите ворота и архитектуру исторического комплекса мечети в Коканде.",
+      en: "See the gate and architecture of Kokand's historic mosque complex.",
     },
-  },
-  {
-    id: 3,
-    category: "history",
-    duration_minutes: 45,
-    name: {
-      uz: "Norbo‘tabiy madrasasi",
-      ru: "Медресе Норбута-бия",
-      en: "Norbut-biy Madrasa",
+    image: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Gate_of_Jami_Mosque%2C_Kokand.jpg/1280px-Gate_of_Jami_Mosque%2C_Kokand.jpg",
+    imageAlt: {
+      uz: "Jome masjidi majmuasi darvozasi",
+      ru: "Ворота комплекса мечети Джами",
+      en: "Gate of the Jami Mosque complex",
     },
-    description: {
-      uz: "Qo‘qonning qadimiy ta’lim va me’morchilik merosini kashf eting.",
-      ru: "Откройте для себя образовательное и архитектурное наследие Коканда.",
-      en: "Discover Kokand’s historic educational and architectural heritage.",
-    },
-  },
-  {
-    id: 4,
-    category: "local",
-    duration_minutes: 75,
-    name: {
-      uz: "Qo‘qon bozori",
-      ru: "Кокандский базар",
-      en: "Kokand Bazaar",
-    },
-    description: {
-      uz: "Mahalliy taomlar, hunarmandchilik va shahar hayotini his qiling.",
-      ru: "Познакомьтесь с местной кухней, ремеслами и жизнью города.",
-      en: "Experience local food, crafts and everyday city life.",
-    },
+    imageCredit: "Bgag · CC0 1.0",
+    imageSource: "https://commons.wikimedia.org/wiki/File:Gate_of_Jami_Mosque,_Kokand.jpg",
+    source: "https://commons.wikimedia.org/wiki/Category:Jami_Mosque_of_Kokand",
+    coordinates: { lat: 40.533153, lon: 70.949261 },
   },
 ];
+
+const restaurants = [
+  {
+    id: "payitaht",
+    name: "Payitaht",
+    address: "Turkiston ko‘chasi",
+    coordinates: { lat: 40.5342802, lon: 70.9430024 },
+    source: "https://www.openstreetmap.org/node/10235190109",
+  },
+  {
+    id: "mini-food",
+    name: "Mini food coffee",
+    address: "Turkiston ko‘chasi",
+    coordinates: { lat: 40.5333033, lon: 70.943117 },
+    source: "https://www.openstreetmap.org/node/6901777186",
+  },
+  {
+    id: "chorsu-somsa",
+    name: "Chorsu qarsildoq somsalar",
+    address: "Furqat ko‘chasi",
+    coordinates: { lat: 40.5245028, lon: 70.9560094 },
+    source: "https://www.openstreetmap.org/node/12906446702",
+  },
+  {
+    id: "shinam",
+    name: "Shinam choyxona",
+    address: "Bekbo‘tabek ko‘chasi",
+    coordinates: { lat: 40.5482166, lon: 70.9500208 },
+    source: "https://www.openstreetmap.org/node/5469789525",
+  },
+];
+
+const hotels = [
+  {
+    id: "asmald",
+    name: "Asmald Palace",
+    address: "62A, Yangi Hayot ko‘chasi",
+    coordinates: { lat: 40.5392965, lon: 70.9459293 },
+    source: "https://www.openstreetmap.org/node/10601844870",
+  },
+  {
+    id: "istiqlol",
+    name: "Hotel Istiqlol",
+    address: "1, Istiqlol 1-tor ko‘chasi",
+    coordinates: { lat: 40.5362711, lon: 70.9332085 },
+    source: "https://www.openstreetmap.org/node/4483229056",
+  },
+  {
+    id: "khan",
+    name: "Khan Hotel",
+    address: "31, Istiqlol ko‘chasi",
+    coordinates: { lat: 40.5363992, lon: 70.9321159 },
+    source: "https://www.openstreetmap.org/node/2429304631",
+  },
+  {
+    id: "silk-road",
+    name: "Silk Road Kokand",
+    address: "57A, Turkiston ko‘chasi",
+    coordinates: { lat: 40.5495447, lon: 70.9374179 },
+    source: "https://www.openstreetmap.org/way/779574250",
+  },
+];
+
+const museumPhoto = {
+  url: "https://upload.wikimedia.org/wikipedia/commons/thumb/7/71/Kokan_Khan_Khudoyar_Khan%27s_personal_Koran_book.jpg/960px-Kokan_Khan_Khudoyar_Khan%27s_personal_Koran_book.jpg",
+  source: "https://commons.wikimedia.org/wiki/File:Kokan_Khan_Khudoyar_Khan%27s_personal_Koran_book.jpg",
+  licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+  credit: "Anvarkhoja · CC BY-SA 4.0",
+};
 
 const copy = {
   uz: {
@@ -84,14 +143,36 @@ const copy = {
     places: "Qo‘qondagi tavsiyalar",
     attractionsTab: "Diqqatga sazovor joylar",
     restaurantsTab: "Restoranlar",
+    hotelsTab: "Mehmonxonalar",
+    mapTab: "Xarita va yo‘nalish",
     restaurantsTitle: "Mahalliy ta’mlar",
-    restaurantsEmptyTitle: "Restoranlar ro‘yxati tayyorlanmoqda",
-    restaurantsEmptyBody: "Ishonchli manzil, menyu va ish vaqtini joyiga borib tekshirgach qo‘shamiz.",
-    collectionLabel: "MA’LUMOTLAR TEKSHIRILADI",
+    hotelsTitle: "Qo‘qonda tunash",
+    collectionLabel: "XARITADA RO‘YXATGA OLINGAN",
+    directoryNote: "Manzil va joy nomlari OpenStreetMap ma’lumotlaridan olingan. Borishdan oldin ish vaqti, xizmatlar va mavjudligini tekshiring.",
+    mapOpen: "Xaritada ko‘rish",
+    source: "Manba",
+    imageSource: "Rasm manbasi",
+    address: "Manzil",
+    mapRouteTitle: "Saroyga yo‘nalish",
+    mapRouteHint: "Mehmonxonani tanlang va xaritada piyoda yo‘nalishini oching.",
+    chooseHotel: "Qayerdan yo‘lga chiqasiz?",
+    walkingRoute: "Google Maps’da piyoda yo‘nalishi",
+    osmRoute: "OpenStreetMap’da yo‘nalish",
+    mapAttribution: "Xarita ma’lumotlari © OpenStreetMap contributors",
+    mapDisclaimer: "Yo‘nalish va safar vaqti xarita xizmatida yangilanadi. Manzilni borishdan oldin tekshiring.",
+    museumTitle: "Muzey ichida nimalar bor?",
+    museumIntro: "Saroyda Qo‘qon o‘lkashunoslik muzeyi joylashgan. Quyidagi ma’lumotlar ochiq manbalarga asoslangan; ko‘rgazma tarkibi o‘zgarishi mumkin.",
+    museumItems: [
+      "Tiklangan taxt xonasida asl taxt emas, uning nusxasi bor; asl taxt Sankt-Peterburgdagi Ermitajda saqlanadi.",
+      "Saroy interyerlarida yog‘och o‘ymakorligi, bezakli shiftlar va devor rasmlarini ko‘rish mumkin.",
+      "Wikimedia Commons’dagi surat izohida Xudoyorxonning shaxsiy Qur’oni deb ko‘rsatilgan. Hozir muzeyda namoyish etilayotgani tasdiqlanmagan.",
+    ],
+    museumPhotoCaption: "Surat izohida Xudoyorxonning shaxsiy Qur’oni deb berilgan; hozirgi namoyish holati noma’lum.",
+    museumPeriod: "Muzey 1925-yildan beri saroyda faoliyat yuritadi.",
+    openHoursUnknown: "Ish vaqti va narx ko‘rsatilmagan — oldindan aniqlashtiring.",
     discover: "Tarixiy meros",
     discoverNote: "Saroylar, masjidlar va Qo‘qonning o‘ziga xos me’morchiligi",
     detail: "Sayohat qo‘llanmasi",
-    minutes: "daqiqa",
     recommend: "Yoqdi",
     notRecommend: "Yoqmadi",
     comment: "Izohingiz",
@@ -117,14 +198,36 @@ const copy = {
     places: "Места в Коканде",
     attractionsTab: "Достопримечательности",
     restaurantsTab: "Рестораны",
+    hotelsTab: "Отели",
+    mapTab: "Карта и маршрут",
     restaurantsTitle: "Местные вкусы",
-    restaurantsEmptyTitle: "Список ресторанов готовится",
-    restaurantsEmptyBody: "Добавим проверенные адреса, меню и часы работы после посещения.",
-    collectionLabel: "ДАННЫЕ ПРОВЕРЯЮТСЯ",
+    hotelsTitle: "Где остановиться",
+    collectionLabel: "ОБЪЕКТЫ НА КАРТЕ",
+    directoryNote: "Названия и адреса взяты из OpenStreetMap. Перед визитом уточните часы работы, услуги и наличие мест.",
+    mapOpen: "Открыть на карте",
+    source: "Источник",
+    imageSource: "Источник фото",
+    address: "Адрес",
+    mapRouteTitle: "Маршрут к дворцу",
+    mapRouteHint: "Выберите отель, чтобы открыть пешеходный маршрут на карте.",
+    chooseHotel: "Откуда начать путь?",
+    walkingRoute: "Пешком в Google Maps",
+    osmRoute: "Маршрут в OpenStreetMap",
+    mapAttribution: "Данные карты © OpenStreetMap contributors",
+    mapDisclaimer: "Маршрут и время в пути рассчитываются картографическим сервисом. Проверьте адрес перед поездкой.",
+    museumTitle: "Что посмотреть в музее?",
+    museumIntro: "Во дворце находится краеведческий музей Коканда. Данные основаны на открытых источниках; состав экспозиции может меняться.",
+    museumItems: [
+      "В восстановленном тронном зале установлена копия трона; оригинал хранится в Эрмитаже в Санкт-Петербурге.",
+      "В интерьерах дворца можно увидеть резьбу по дереву, расписные потолки и настенные росписи.",
+      "Подпись к фото на Wikimedia Commons называет объект личным Кораном Худояр-хана. Наличие его в нынешней экспозиции не подтверждено.",
+    ],
+    museumPhotoCaption: "В подписи фото он назван личным Кораном Худояр-хана; текущая экспозиция не подтверждена.",
+    museumPeriod: "Краеведческий музей работает во дворце с 1925 года.",
+    openHoursUnknown: "Часы работы и цены не указаны — уточните их заранее.",
     discover: "Историческое наследие",
     discoverNote: "Дворцы, мечети и уникальная архитектура Коканда",
     detail: "Путеводитель",
-    minutes: "мин",
     recommend: "Понравилось",
     notRecommend: "Не понравилось",
     comment: "Ваш комментарий",
@@ -150,14 +253,36 @@ const copy = {
     places: "Explore Kokand",
     attractionsTab: "Attractions",
     restaurantsTab: "Restaurants",
+    hotelsTab: "Hotels",
+    mapTab: "Map & directions",
     restaurantsTitle: "Taste the city",
-    restaurantsEmptyTitle: "Restaurant guide is being prepared",
-    restaurantsEmptyBody: "Verified addresses, menus and opening hours will be added after on-site visits.",
-    collectionLabel: "DETAILS TO BE VERIFIED",
+    hotelsTitle: "Places to stay",
+    collectionLabel: "LISTED ON THE MAP",
+    directoryNote: "Names and addresses come from OpenStreetMap. Check opening hours, services and availability before visiting.",
+    mapOpen: "View on map",
+    source: "Source",
+    imageSource: "Photo source",
+    address: "Address",
+    mapRouteTitle: "Route to the palace",
+    mapRouteHint: "Choose a hotel to open a walking route in a map app.",
+    chooseHotel: "Where are you starting?",
+    walkingRoute: "Walking route in Google Maps",
+    osmRoute: "Route in OpenStreetMap",
+    mapAttribution: "Map data © OpenStreetMap contributors",
+    mapDisclaimer: "The map service calculates the route and travel time. Confirm the address before setting off.",
+    museumTitle: "What is inside the museum?",
+    museumIntro: "The palace houses Kokand's local history museum. These details come from public sources; exhibits may change.",
+    museumItems: [
+      "The restored throne room has a replica; the original throne is kept at the Hermitage in St Petersburg.",
+      "Palace interiors feature wood carving, decorated ceilings and wall paintings.",
+      "A Wikimedia Commons photo caption identifies an object as Khudayar Khan's personal Quran. Its current display status is unverified.",
+    ],
+    museumPhotoCaption: "The photo caption identifies it as Khudayar Khan's personal Quran; its current display status is unknown.",
+    museumPeriod: "The local history museum has been housed here since 1925.",
+    openHoursUnknown: "Hours and prices are not listed — please check before visiting.",
     discover: "A city of heritage",
     discoverNote: "Palaces, mosques and Kokand's distinctive architecture",
     detail: "Travel guide",
-    minutes: "min",
     recommend: "Liked it",
     notRecommend: "Not for me",
     comment: "Your comment",
@@ -233,6 +358,7 @@ function App() {
   const [savedNotice, setSavedNotice] = useState("");
   const [storageAvailable, setStorageAvailable] = useState(() => Boolean(getStorage()));
   const [activeTab, setActiveTab] = useState("attractions");
+  const [selectedHotelId, setSelectedHotelId] = useState(hotels[0].id);
   const t = copy[lang];
 
   useEffect(() => {
@@ -303,17 +429,21 @@ function App() {
             <p className="eyebrow">{t.eyebrow}</p>
             <h1>{t.title}</h1>
             <p className="subtitle">{t.subtitle}</p>
-            <div className="hero-art" aria-hidden="true">
-              <div className="hero-art-sun" />
-              <div className="hero-art-arch">
-                <div className="hero-art-door" />
-                <div className="hero-art-dome" />
-              </div>
+            <div className="hero-art">
+              <img src={places[0].image} alt={places[0].imageAlt[lang]} />
+              <div className="hero-art-shade" />
               <div className="hero-art-caption">
                 <span>{t.discover}</span>
                 <small>{t.discoverNote}</small>
               </div>
-              <span className="hero-art-mark">K</span>
+              <a
+                className="hero-photo-credit"
+                href={places[0].imageSource}
+                target="_blank"
+                rel="noreferrer"
+              >
+                {places[0].imageCredit}
+              </a>
             </div>
           </div>
           <form className="planner" onSubmit={submitProfile}>
@@ -391,49 +521,101 @@ function App() {
             >
               {t.restaurantsTab}
             </button>
+            <button
+              className={activeTab === "hotels" ? "active" : ""}
+              onClick={() => setActiveTab("hotels")}
+              role="tab"
+              aria-selected={activeTab === "hotels"}
+            >
+              {t.hotelsTab}
+            </button>
+            <button
+              className={activeTab === "map" ? "active" : ""}
+              onClick={() => setActiveTab("map")}
+              role="tab"
+              aria-selected={activeTab === "map"}
+            >
+              {t.mapTab}
+            </button>
           </div>
           {savedNotice && <div className="saved-notice">{savedNotice}</div>}
-          {activeTab === "attractions" ? (
-            <div className="place-grid">
-              {places.map((place, index) => (
-                <PlaceCard
-                  key={place.id}
-                  place={place}
-                  index={index}
-                  lang={lang}
-                  t={t}
-                  review={reviews[place.id]}
-                  onSave={saveReview}
-                />
-              ))}
-            </div>
-          ) : (
-            <section className="restaurant-empty">
-              <div className="restaurant-empty-icon" aria-hidden="true">✦</div>
-              <p className="eyebrow">{t.collectionLabel}</p>
-              <h3>{t.restaurantsEmptyTitle}</h3>
-              <p>{t.restaurantsEmptyBody}</p>
-            </section>
+          {activeTab === "attractions" && (
+            <>
+              <div className="place-grid">
+                {places.map((place) => (
+                  <PlaceCard
+                    key={place.id}
+                    place={place}
+                    lang={lang}
+                    t={t}
+                    review={reviews[place.id]}
+                    onSave={saveReview}
+                  />
+                ))}
+              </div>
+              <MuseumSection t={t} />
+            </>
+          )}
+          {activeTab === "restaurants" && (
+            <DirectorySection
+              title={t.restaurantsTitle}
+              items={restaurants}
+              t={t}
+            />
+          )}
+          {activeTab === "hotels" && (
+            <DirectorySection
+              title={t.hotelsTitle}
+              items={hotels}
+              t={t}
+            />
+          )}
+          {activeTab === "map" && (
+            <MapSection
+              lang={lang}
+              selectedHotel={hotels.find((hotel) => hotel.id === selectedHotelId)}
+              onSelectHotel={setSelectedHotelId}
+              t={t}
+            />
           )}
           <p className="local-note">{storageAvailable ? t.localNote : t.notSaved}</p>
+          <p className="map-attribution">
+            <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">
+              {t.mapAttribution}
+            </a>
+          </p>
         </section>
       )}
     </main>
   );
 }
 
-function PlaceCard({ place, index, lang, t, review, onSave }) {
+function PlaceCard({ place, lang, t, review, onSave }) {
   const [comment, setComment] = useState(review?.comment || "");
   return (
     <article className="place-card">
-      <div className={`place-art art-${index % 4}`}><span>{String(index + 1).padStart(2, "0")}</span></div>
+      <div className="place-art">
+        <img src={place.image} alt={place.imageAlt[lang]} loading="lazy" />
+        <a href={place.imageSource} target="_blank" rel="noreferrer" className="photo-credit">
+          {place.imageCredit}
+        </a>
+      </div>
       <div className="place-body">
         <div className="place-meta">
           <span>{t.category[place.category]}</span>
-          <span>{place.duration_minutes} {t.minutes}</span>
         </div>
         <h3>{place.name[lang]}</h3>
         <p>{place.description[lang]}</p>
+        <div className="card-links">
+          <a href={place.source} target="_blank" rel="noreferrer">{t.source}</a>
+          <a
+            href={`https://www.openstreetmap.org/?mlat=${place.coordinates.lat}&mlon=${place.coordinates.lon}#map=17/${place.coordinates.lat}/${place.coordinates.lon}`}
+            target="_blank"
+            rel="noreferrer"
+          >
+            {t.mapOpen}
+          </a>
+        </div>
         <div className="review-actions">
           <button
             className={review?.isRecommended === true ? "selected" : ""}
@@ -459,6 +641,115 @@ function PlaceCard({ place, index, lang, t, review, onSave }) {
         </label>
       </div>
     </article>
+  );
+}
+
+function DirectorySection({ title, items, t }) {
+  return (
+    <section className="directory-section">
+      <div className="directory-heading">
+        <div>
+          <p className="eyebrow">{t.collectionLabel}</p>
+          <h3>{title}</h3>
+        </div>
+        <p>{t.directoryNote}</p>
+      </div>
+      <div className="directory-grid">
+        {items.map((item) => (
+          <article className="directory-card" key={item.id}>
+            <div className="directory-icon" aria-hidden="true">⌖</div>
+            <div className="directory-info">
+              <h4>{item.name}</h4>
+              <p><strong>{t.address}:</strong> {item.address}</p>
+              <p className="directory-hours">{t.openHoursUnknown}</p>
+              <div className="card-links">
+                <a
+                  href={`https://www.openstreetmap.org/?mlat=${item.coordinates.lat}&mlon=${item.coordinates.lon}#map=17/${item.coordinates.lat}/${item.coordinates.lon}`}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {t.mapOpen}
+                </a>
+                <a href={item.source} target="_blank" rel="noreferrer">{t.source}</a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function MuseumSection({ t }) {
+  const directions = `https://www.google.com/maps/dir/?api=1&destination=${palaceCoordinates.lat},${palaceCoordinates.lon}&travelmode=walking`;
+  return (
+    <section className="museum-section">
+      <div className="museum-copy">
+        <p className="eyebrow">{t.detail}</p>
+        <h3>{t.museumTitle}</h3>
+        <p>{t.museumIntro}</p>
+        <ul>
+          {t.museumItems.map((item) => <li key={item}>{item}</li>)}
+        </ul>
+        <p className="museum-period">{t.museumPeriod}</p>
+        <div className="card-links">
+          <a href={places[0].source} target="_blank" rel="noreferrer">{t.source}</a>
+          <a href={directions} target="_blank" rel="noreferrer">{t.walkingRoute}</a>
+        </div>
+      </div>
+      <figure className="museum-photo">
+        <img src={museumPhoto.url} alt={t.museumPhotoCaption} loading="lazy" />
+        <figcaption>
+          <span>{t.museumPhotoCaption}</span>
+          <a href={museumPhoto.licenseUrl} target="_blank" rel="noreferrer">{museumPhoto.credit}</a>
+          <a href={museumPhoto.source} target="_blank" rel="noreferrer">{t.imageSource}</a>
+        </figcaption>
+      </figure>
+    </section>
+  );
+}
+
+function MapSection({ lang, selectedHotel, onSelectHotel, t }) {
+  const origin = `${selectedHotel.coordinates.lat},${selectedHotel.coordinates.lon}`;
+  const destination = `${palaceCoordinates.lat},${palaceCoordinates.lon}`;
+  const googleMapsUrl = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(origin)}&destination=${encodeURIComponent(destination)}&travelmode=walking`;
+  const openStreetMapUrl = `https://www.openstreetmap.org/directions?engine=fossgis_osrm_car&route=${encodeURIComponent(`${origin};${destination}`)}`;
+
+  return (
+    <section className="map-section">
+      <div className="map-panel">
+        <iframe
+          title={t.mapRouteTitle}
+          src={`https://www.openstreetmap.org/export/embed.html?bbox=70.925%2C40.528%2C70.953%2C40.55&layer=mapnik&marker=${palaceCoordinates.lat}%2C${palaceCoordinates.lon}`}
+          loading="lazy"
+          referrerPolicy="no-referrer-when-downgrade"
+        />
+      </div>
+      <div className="route-panel">
+        <p className="eyebrow">{t.detail}</p>
+        <h3>{t.mapRouteTitle}</h3>
+        <p>{t.mapRouteHint}</p>
+        <label>
+          {t.chooseHotel}
+          <select
+            value={selectedHotel.id}
+            onChange={(event) => onSelectHotel(event.target.value)}
+          >
+            {hotels.map((hotel) => (
+              <option value={hotel.id} key={hotel.id}>{hotel.name}</option>
+            ))}
+          </select>
+        </label>
+        <p className="route-origin">{selectedHotel.address} → {places[0].name[lang]}</p>
+        <a className="route-button" href={googleMapsUrl} target="_blank" rel="noreferrer">
+          {t.walkingRoute}<span>↗</span>
+        </a>
+        <a className="route-secondary" href={openStreetMapUrl} target="_blank" rel="noreferrer">
+          {t.osmRoute}
+        </a>
+        <p className="route-disclaimer">{t.mapDisclaimer}</p>
+      </div>
+    </section>
   );
 }
 
